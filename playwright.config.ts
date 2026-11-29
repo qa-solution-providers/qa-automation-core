@@ -1,5 +1,16 @@
 import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
+import { environments } from './config/environments';
+
+const environment = process.env.ENVIRONMENT || 'dev';
+
+const environmentConfig =
+  environments[environment as keyof typeof environments];
+
+if (!environmentConfig) {
+  throw new Error(`Invalid environment: ${environment}`);
+}
+process.env.BASE_URL = environmentConfig.baseURL;
 
 export default defineConfig({
   testDir: './tests',
